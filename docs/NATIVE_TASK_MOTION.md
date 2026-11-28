@@ -1,6 +1,6 @@
 # 原始任务运动复现与录制修正
 
-当前录制目录：`/home/arts/unitree_sim_isaaclab/outputs/native_recordings/20261003_motion_revision/`，主机 `arts@10.161.31.231`。各任务继续使用对应上游的原机器人、原场景资源。
+当前录制目录：`outputs/native_recordings/20261003_motion_revision/`，主机 `arts@10.161.31.231`。各任务继续使用对应上游的原机器人、原场景资源。
 
 ## 验收范围
 
@@ -54,7 +54,7 @@ Pipe 最终蓝色排气管在蓝色分拣箱中。Nut 最终螺母在碗中、�
 在远程电脑执行，每次使用新目录，避免覆盖旧录像：
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4
 MUJOCO_PY=/home/arts/unitree_demo_upstreams/.conda-mujoco/bin/python
 ISAAC_PY=/home/arts/anaconda3/envs/unitree_sim_env/bin/python

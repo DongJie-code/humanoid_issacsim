@@ -7,7 +7,7 @@
 在远程主机 `arts@10.161.31.231` 上：
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 source /home/arts/anaconda3/etc/profile.d/conda.sh
 conda activate unitree_sim_env
 python sim_main.py --list-designs

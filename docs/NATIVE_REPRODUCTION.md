@@ -26,7 +26,7 @@ EvalTasks 的原 Grid 地面及纹理也必须在镜像中；换机时用 `tools
 在远程主工程目录执行：
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 python3 tools/native_scene_cli.py --list-designs
 python3 tools/native_scene_cli.py --design-info D005 --subscene nut
 

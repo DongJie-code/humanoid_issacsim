@@ -5,7 +5,7 @@
 ## 启动
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 source /home/arts/anaconda3/etc/profile.d/conda.sh
 conda activate unitree_sim_env
 

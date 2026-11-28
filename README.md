@@ -5,7 +5,7 @@
 请先在工程根目录运行命令，并使用已安装 Isaac Sim、Isaac Lab 的 Python 环境。本机示例：
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 source /home/arts/anaconda3/etc/profile.d/conda.sh
 conda activate unitree_sim_env
 export UNITREE_PYTHON="$CONDA_PREFIX/bin/python"

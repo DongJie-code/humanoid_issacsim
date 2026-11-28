@@ -7,7 +7,7 @@
 在工程根目录执行。启动器自动选择本机 MuJoCo 或 Isaac Lab 的 Python 环境。
 
 ```bash
-cd /home/arts/unitree_sim_isaaclab
+cd /home/arts/humanoid_issacsim
 
 # HMG 原 G1 电钻抓放：原始状态回放
 python3 tools/native_sensor_demo.py --source hmg
