@@ -4,6 +4,11 @@
 #!/usr/bin/env python3
 # main.py
 import os
+import sys
+
+from scenes.cli import prelaunch
+if prelaunch(sys.argv[1:]):
+    raise SystemExit(0)
 
 project_root = os.path.dirname(os.path.abspath(__file__))
 os.environ["PROJECT_ROOT"] = project_root
@@ -24,6 +29,11 @@ from teleimager.image_server import run_isaacsim_server
 from dds.dds_create import create_dds_objects,create_dds_objects_replay
 # add command line arguments
 parser = argparse.ArgumentParser(description="Unitree Simulation")
+parser.add_argument("--design-id", help="Load an imported G1 scene (D001–D005)")
+parser.add_argument("--design-info", help="Show imported scene metadata without starting Isaac Sim")
+parser.add_argument("--list-designs", action="store_true", help="List imported scenes")
+parser.add_argument("--legacy-design-id", help="Launch the previously installed scripted demo")
+parser.add_argument("--native-design-id", help="Load the original GitHub scene and robot (D001–D005)")
 parser.add_argument("--task", type=str, default="Isaac-PickPlace-G129-Head-Waist-Fix", help="task name")
 parser.add_argument("--action_source", type=str, default="dds", 
                    choices=["dds", "file", "trajectory", "policy", "replay","dds_wholebody"], 
@@ -50,7 +60,7 @@ parser.add_argument("--step_hz", type=int, default=100, help="control frequency"
 parser.add_argument("--enable_profiling", action="store_true", default=True, help="enable performance analysis")
 parser.add_argument("--profile_interval", type=int, default=500, help="performance analysis report interval (steps)")
 
-parser.add_argument("--model_path", type=str, default="assets/model/policy.onnx", help="model path")
+parser.add_argument("--model_path", type=str, default="assets/policies/policy.onnx", help="model path")
 parser.add_argument("--reward_interval", type=int, default=10, help="step interval for reward calculation")
 parser.add_argument("--enable_wholebody_dds", action="store_true", default=False, help="enable wh dds")
 
@@ -73,12 +83,28 @@ parser.add_argument("--camera_jpeg_quality", type=int, default=85, help="JPEG qu
 parser.add_argument("--physx_substeps", type=int, default=None, help="physx substeps per step")
 parser.add_argument("--camera_include", type=str, default="front_camera,left_wrist_camera,right_wrist_camera", help="comma-separated camera names to enable")
 parser.add_argument("--camera_exclude", type=str, default="world_camera", help="comma-separated camera names to disable")
+parser.add_argument("--record-dir", type=Path, help="Save scene, dashboard and sensor telemetry for this task")
+parser.add_argument("--sensor-dashboard", action="store_true", help="Show live cameras, lidar and robot sensors without recording")
+parser.add_argument("--dashboard-port", type=int, default=8765)
+parser.add_argument("--record-seconds", type=float, help="Stop recording after this many simulation seconds")
 
 parser.add_argument("--env_reward_interval", type=int, default=5, help="environment reward compute interval (steps)")
 parser.add_argument("--seed", type=int, default=42, help="environment seed")
 # add AppLauncher parameters
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+if args_cli.sensor_dashboard:
+    if args_cli.no_render:
+        parser.error("--sensor-dashboard cannot be combined with --no_render")
+    args_cli.enable_cameras = True
+if args_cli.record_dir:
+    if args_cli.no_render:
+        parser.error("--record-dir cannot be combined with --no_render")
+    if args_cli.record_seconds is not None and args_cli.record_seconds <= 0:
+        parser.error("--record-seconds must be positive")
+    from visualization.recording import check_dependencies
+    check_dependencies()
+    args_cli.enable_cameras = True
 if args_cli.no_render:
     os.environ["LIVESTREAM"] = str(args_cli.livestream_type)
     os.environ["PUBLIC_IP"] = args_cli.public_ip
@@ -182,6 +208,11 @@ def main():
     print("\ncreate environment...")
     try:
         env_cfg.seed = args_cli.seed
+        if args_cli.record_dir or args_cli.sensor_dashboard:
+            env_cfg.sim.enable_scene_query_support = True
+        if args_cli.record_dir:
+            from visualization.isaac_scene_recorder import add_recording_camera
+            add_recording_camera(env_cfg)
         env = gym.make(args_cli.task, cfg=env_cfg).unwrapped
         env.seed(args_cli.seed)
         try:
@@ -278,6 +309,8 @@ def main():
                     lname = name.lower()
                     if "camera" not in lname:
                         continue
+                    if name == "recording_camera" and args_cli.record_dir:
+                        continue
                     if exclude and name in exclude:
                         for attr_name, value in [("enabled", False), ("is_enabled", False)]:
                             if hasattr(sensor, attr_name):
@@ -358,6 +391,13 @@ def main():
         )
     env.sim.reset()
     env.reset()
+    scene_recorder = None
+    if args_cli.record_dir or args_cli.sensor_dashboard:
+        from visualization.isaac_scene_recorder import IsaacSceneRecorder
+        scene_recorder = IsaacSceneRecorder(env, args_cli.record_dir, scenario=args_cli.task,
+                                           port=args_cli.dashboard_port)
+        scene_recorder.mark("SCENE_READY", "原任务已加载；等待控制输入")
+    record_start_time = float(env.sim.current_time)
     
     # create simplified control configuration
     try:    
@@ -534,6 +574,12 @@ def main():
                 
                 # execute control step (in main thread, support rendering)
                 controller.step()
+                if scene_recorder is not None:
+                    scene_recorder.tick()
+                    if (args_cli.record_seconds is not None and
+                            float(env.sim.current_time) - record_start_time >= args_cli.record_seconds):
+                        print("[recording] requested simulation duration reached", flush=True)
+                        break
 
                 # print statistics and loop frequency periodically
                 if current_time - last_stats_time >= args_cli.stats_interval:
@@ -581,6 +627,8 @@ def main():
     finally:
         # clean up resources
         print("\nclean up resources...")
+        if scene_recorder is not None:
+            scene_recorder.close()
         controller.cleanup()
         image_server.stop()
         env.close()

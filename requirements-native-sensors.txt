@@ -1,0 +1,4 @@
+# Arena Pink WBC + Isaac Sim 5.1 compatible solver pair.
+# Install into the Isaac Lab environment only.
+osqp==0.6.7.post3
+qpsolvers==4.3.3

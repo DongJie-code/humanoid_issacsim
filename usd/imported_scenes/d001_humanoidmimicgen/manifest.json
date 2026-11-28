@@ -1,0 +1,159 @@
+{
+  "design_id": "D001",
+  "source": "https://github.com/NVlabs/humanoidmimicgen",
+  "source_commit": "d82844dcec242c82d6b82628ccc45933c3ad5cbd",
+  "files": [
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/textures/Rubber_Smooth_BaseColor.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/Rubber_Smooth_BaseColor_3c322a9923.png",
+      "sha256": "3c322a9923807ce826e379a1aecad8051fb49538a2e9506d246e272a48e3a800",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/meshes/ergo_table_0.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_0_2a1f59593b.obj",
+      "sha256": "2a1f59593b1ba86311d30f107536fb1fb212f891d1bef268ae484dc8f1fde569",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/meshes/ergo_table_1.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_1_7f34b23866.obj",
+      "sha256": "7f34b23866e3ab7a0d3e7d12cb79cce0f202e3d06cb8ea66186df8f563d5dc46",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/meshes/ergo_table_2.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_2_6a641a4879.obj",
+      "sha256": "6a641a487987d02ef2beedac4f24a6af016bec4d77cca5551ca1f8d02d951d85",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/meshes/ergo_table_3.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_3_8be5ac7b10.obj",
+      "sha256": "8be5ac7b1006c29458964ab1c1c777d2b5cec9954367a57f7896f280cab556fd",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/factory_ergo_table/model.xml",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/industrial_table.usd",
+      "sha256": "fbeb85836866514818c7d64d7fe63d3146d604d966dfcc92046d22a4306a7c5c",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/shelf_a12/textures/Shelf_A12_Shelves.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/Shelf_A12_Shelves_10e5cdfabb.png",
+      "sha256": "10e5cdfabb0c0f0c292bebe1fb90b5b3c412d816c16cb7d0b43d56d69453d681",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/shelf_a12/textures/Shelf_A12_Poles.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/Shelf_A12_Poles_324c3e90eb.png",
+      "sha256": "324c3e90eb24f83a6f3797d73e3ba77a7bf03d52cfb53db3f29e310c4f49fb3d",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/shelf_a12/meshes/shelf_a12_0.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/shelf_a12_0_a10674a71b.obj",
+      "sha256": "a10674a71b148cf0cea835c3e69b715dd9c27a359e26d1f873e1d6cb8495604c",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/shelf_a12/meshes/shelf_a12_1.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/shelf_a12_1_af8f87a18e.obj",
+      "sha256": "af8f87a18ecd52e8009cc456e99006ac9af4508887ab1f6e5be4e87ad3d288f6",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/shelf_a12/model.xml",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/shelf.usd",
+      "sha256": "c56c4c680ea2431560cc97e41f604d58407125951b481d6de375a3ac921e25da",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_b01/textures/t_opaque_powerdrillsbody_b01_albedo.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/t_opaque_powerdrillsbody_b01_albedo_9f1bcf4b8b.png",
+      "sha256": "9f1bcf4b8bb9ae6ca5902f74a8563c4b66de7ada7c6daf9e570788b8dce0191d",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_b01/textures/t_opaque_powerdrillsbattery_b01_albedo.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/t_opaque_powerdrillsbattery_b01_albedo_f940c71831.png",
+      "sha256": "f940c71831438ac72c2085f50efcfe9ef6f78df518bfb3d93c96fac52112588e",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_b01/meshes/drill_body.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/drill_body_46e11009cb.obj",
+      "sha256": "46e11009cbeb95ab3e50aafa289e58e31afb696322b0d22aa8961e5fede8ce21",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_b01/meshes/drill_battery.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/drill_battery_68a87d987e.obj",
+      "sha256": "68a87d987eda01f1f38df059942651db08052ec5b59f4a84bcbd4d401820f075",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_b01/model.xml",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/drill.usd",
+      "sha256": "a7b09182e69caa9579758925c3e3bdbb2c939bb45b65c7e8969285f0f514464c",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_holder/textures/powerdrill_holder.png",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/powerdrill_holder_1df1f7db24.png",
+      "sha256": "1df1f7db241dfafeab14ae66fb3dadcb602aac0b56ce911285e3341eca0febe6",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_holder/meshes/powerdrill_holder.obj",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/meshes/powerdrill_holder_5ece0462b7.obj",
+      "sha256": "5ece0462b78369de3f5d43db25f27db1252b42ed5945d13f660d72219b4337fb",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/humanoidmimicgen/locomanipulation/models/assets/objects/omniverse/locomanip/powerdrill_holder/model.xml",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/drill_holder.usd",
+      "sha256": "63b89ab7c38d2816f689902bb43544c13063d8148c2567fefde115ca0b7afcca",
+      "modified": true
+    },
+    {
+      "source_path": "tools/import_scene_assets.py#ground_lights (authored)",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/textures/studio_environment.png",
+      "sha256": "d87b4da50bd2981091b0f684836ed522dc1b984204e2602a39f846c81c93d1f0",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg (layout reconstructed from source assets/configuration)",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/scene.usda",
+      "sha256": "2c1bb071270fa6ebe2e361c6b73a6e173f676463e9afc4c97d8a2678e3a28671",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/LICENSE",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/licenses/LICENSE",
+      "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/NOTICE",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/licenses/NOTICE",
+      "sha256": "e80c6fdca59b98bc44e869c464520c584348e1cd3e448e2a61e536b82e0cc5d8",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/THIRD_PARTY_NOTICES.md",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/licenses/THIRD_PARTY_NOTICES.md",
+      "sha256": "4e3d56c3d0fe2f0e55e5d3901021acb301038064a599b58ecc966a8fc04286f6",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/hmg/LICENSES/ROBOCASA-MIT.txt",
+      "imported_file": "usd/imported_scenes/d001_humanoidmimicgen/licenses/ROBOCASA-MIT.txt",
+      "sha256": "61547e4e5c1e8b7cd0667183f5538f21dfb6da84c6b7950ae2006754adec6abb",
+      "modified": false
+    }
+  ],
+  "scope": "scene assets only",
+  "layout": "HMG LMDrillPnP90 table layout, converted textured industrial tables/shelf/drill/holder; authored box and obstacle."
+}

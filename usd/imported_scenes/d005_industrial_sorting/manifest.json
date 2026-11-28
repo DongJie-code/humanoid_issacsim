@@ -1,0 +1,261 @@
+{
+  "design_id": "D005",
+  "source": "https://github.com/isaac-sim/IsaacLabEvalTasks",
+  "source_commit": "460f2878bdcb4db2d21913db789174fb316b73e2",
+  "files": [
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Chrome_Scratched_A1_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Chrome_Scratched_A1_Normal_43ec3bc42e.png",
+      "sha256": "43ec3bc42eab02855500e85dd98f2cd32836f857784cba95ee11dedc4402899e",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Chrome_Scratched_A1_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Chrome_Scratched_A1_Albedo_4dc492b506.png",
+      "sha256": "4dc492b50615ec0ee8b0e1a1aecd3b2304ce0dbb7648c25866c7a823d3e9602d",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Rubber_BlackSmooth_A1_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_ORM_b080205d54.png",
+      "sha256": "b080205d540a690a8c42c478fa6ea58109e9b7c50abd2ece24cd8068ff29010f",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Rubber_BlackSmooth_A1_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_Normal_9a641b975c.png",
+      "sha256": "9a641b975cc7938fc3a772ad212184fee8091d78588a674b6462b8b8692e335a",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Rubber_BlackSmooth_A1_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_Albedo_48b5c7ff9a.png",
+      "sha256": "48b5c7ff9aa0bded5bfb81a2a880ed856639aabb25d51ad9d37a384329cc7430",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Metal_Fine_Painted_Steel_01_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_ORM_bb57622ac9.png",
+      "sha256": "bb57622ac9bbe5b75ca234d633e629f95ac65c552aef707a8035fb7b9316e510",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Metal_Fine_Painted_Steel_01_normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_normal_6cc0962cd5.png",
+      "sha256": "6cc0962cd5bec9b2f17db907862721e542b46f7df45bcd11e0029d1708d18cb4",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Metal_Fine_Painted_Steel_01_albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_albedo_a3714fc3f1.png",
+      "sha256": "a3714fc3f149b3d260e547b35b3eef903ed1e5834b54b1e046e2b678a8ed1900",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/table.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/exhausttable.usd",
+      "sha256": "b3b6305246712d29ed91f530d71dd63911210e086d88f9081ad4c6b7cb24591b",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Plastic_Blue_A_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_ORM_4c52d4a130.png",
+      "sha256": "4c52d4a130502a78fe1125b93b1aa9aa2aedc4481d73e93de076194e220f60b8",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Plastic_Blue_A_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_Normal_adcd107e7e.png",
+      "sha256": "adcd107e7e5dcfe8e8d689283875b77a46aadb09e25739b68bfad1fadd344788",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/../../nut_pour_task/nut_pour_assets/Textures/T_Plastic_Blue_A_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_Albedo_1af0ab5561.png",
+      "sha256": "1af0ab5561ed5295e17f26d5c245de1288ba8c53a1fe4df216f960673dfa846a",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/blue_sorting_bin.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/bluesortingbin.usd",
+      "sha256": "598b4d4c7bd40f3b65aeeeca299c42ed5564070d37c2d19d1adeb84bb8a35601",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_Plastic_Black_A_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_ORM_c840f18380.png",
+      "sha256": "c840f18380e08ec52d43ebe660d0f1290122fec5ae7c43cf8a987b0163661da9",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_Plastic_Black_A_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_Normal_50c9be331e.png",
+      "sha256": "50c9be331ece773c992fddd42d2440bcbc01b3bfcf1992f96b6ecf22bf9db6d2",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_Plastic_Black_A_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_Albedo_b6bccbf9f0.png",
+      "sha256": "b6bccbf9f0086817688c53c8203e3563034d5704e750f81e6ed866382613c6d3",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/black_sorting_bin.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/blacksortingbin.usd",
+      "sha256": "3ff16df5a3d10ae077cefa7912cd5582e49018aebdb870ba3d7b31aa12982679",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_gtc_sorting_exhaust_pipe_a_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_ORM_bb0a920f53.png",
+      "sha256": "bb0a920f53e7316e35c0aacc54e8ed32b465c2ed65e4abef7ca69423abe0a0d6",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_gtc_sorting_exhaust_pipe_a_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_Normal_488f695a86.png",
+      "sha256": "488f695a86fbc57cda30619d5d2d39961f8f1a8ea2f1f6060badbdac17f51ebb",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/textures/T_gtc_sorting_exhaust_pipe_a_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_Albedo_bbaa687941.png",
+      "sha256": "bbaa6879418a3740f18468b7c2a56661f5d4e3cb38a73eb0927f8a69f00b02e6",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/exhaust_pipe_task/exhaust_pipe_assets/blue_exhaust_pipe.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/exhaustpipe.usd",
+      "sha256": "4716221d56ebb0ecb52184e85a159abd300b951e106633fff95185ad3c6394c6",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/table.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/nutworkbench.usd",
+      "sha256": "b3b6305246712d29ed91f530d71dd63911210e086d88f9081ad4c6b7cb24591b",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Rubber_Black_Glossy_A_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_ORM_380c45c7a9.png",
+      "sha256": "380c45c7a96f18c5778cbe9dd5dd07c2ef095a6ef43489058d91936a9af8d9cd",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Rubber_Black_Glossy_A_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_Normal_8e3e8e904c.png",
+      "sha256": "8e3e8e904c19d77a070953b8712d22a532b2d25c95dc2fa755884337d1dfc4a0",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Rubber_Black_Glossy_A_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_Albedo_747fdfb018.png",
+      "sha256": "747fdfb0184e6b15f41f97e13f8d2befa3fc6e043d300221601abb8c5d3a235f",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Plastic_Glossy_White_A_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_ORM_9a4389739d.png",
+      "sha256": "9a4389739da9ee7325972569e730a32a98ddeb6903d46a8d26fc0a136078f5ad",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Plastic_Glossy_White_A_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_Normal_8e1b700733.png",
+      "sha256": "8e1b70073339a4110b7c5103273f2c1ce2b5dbf74352ae2e3eb91d7573f10cc5",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Plastic_Glossy_White_A_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_Albedo_fb0b238d43.png",
+      "sha256": "fb0b238d43a1ca1e7adf83782629cd6f8fb5e2f7eb98bf42839e63aa0bdad223",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_StainlessScratched_A1_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_ORM_edb2e94642.png",
+      "sha256": "edb2e946426813a6cf8f8abd84a3fdbd5cfa67e2c74e30b786c8f6e804fb01b9",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_StainlessScratched_A1_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_Normal_7dc20bafd2.png",
+      "sha256": "7dc20bafd20ca163eae8806e9825bb157a691c068e735e24f203c41c4c1912fd",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_StainlessScratched_A1_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_Albedo_6bc07d04d6.png",
+      "sha256": "6bc07d04d60de7ef03d74a51c6374a8b073d3acf31274f623a302125d2ed965c",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/sorting_scale.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/scale.usd",
+      "sha256": "522d548dfec030d53d46f44b64b94fde029d3bcf59336ab65c011f44840845c1",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/sorting_bowl_yellow.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/bowl.usd",
+      "sha256": "43c756db782f79e5b0ccd7385e17c43f4e5774d6ac54e98fa58c88fa6f2c0f7e",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/sorting_beaker_red.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/beaker.usd",
+      "sha256": "e83ad84365cda60d17dc568eb40c7203f244fb66924184e64843fc25595eff95",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/sorting_bin_blue.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/nutbin.usd",
+      "sha256": "fd91a0ccf1b6aa41cb949a930164d12713f74e7c77df7b1aa103dabb564db884",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_MidGray_Matte_A_ORM.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_ORM_954a59d017.png",
+      "sha256": "954a59d01794d886d0887e27f0d179933cedf788d922a1c0978aba1c5572f1f3",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_MidGray_Matte_A_Normal.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_Normal_277d13bf7c.png",
+      "sha256": "277d13bf7c2c2664b3b514ce2332fd5b886121b1604e510b865710b51bc8476d",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/Textures/T_Steel_MidGray_Matte_A_Albedo.png",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_Albedo_a289c0493b.png",
+      "sha256": "a289c0493b8e889bb79e12bc5d3f3c82cb22407d1279689fe04b516f716c4210",
+      "modified": false
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/nucleus/IsaacLab/Mimic/nut_pour_task/nut_pour_assets/factory_m16_nut_green.usd",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/nut.usd",
+      "sha256": "13b8c29c397209b8cc0177f2f9931e9a4c3747854789bc78caefce3cfa2efc99",
+      "modified": true
+    },
+    {
+      "source_path": "tools/import_scene_assets.py#ground_lights (authored)",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/textures/studio_environment.png",
+      "sha256": "d87b4da50bd2981091b0f684836ed522dc1b984204e2602a39f846c81c93d1f0",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/eval (layout reconstructed from source assets/configuration)",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/scene.usda",
+      "sha256": "e3bf9e23d542712f4e9323bbeb929df566bd08bb8b1a65a0a82678d7472aa931",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/eval/LICENCE",
+      "imported_file": "usd/imported_scenes/d005_industrial_sorting/licenses/LICENCE",
+      "sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2",
+      "modified": false
+    }
+  ],
+  "scope": "scene assets only",
+  "layout": "Original exhaust-sorting workbench plus adjacent nut-pouring workbench; table heights adapted to G1, props grounded on support surfaces."
+}

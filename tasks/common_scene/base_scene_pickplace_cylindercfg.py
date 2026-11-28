@@ -38,7 +38,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
                                                 rot=[1.0, 0.0, 0.0, 0.0]), # initial rotation [x, y, z, w]
         spawn=UsdFileCfg(
             # usd_path=f"{ISAAC_NUCLEUS_DIR}/Props/PackingTable/packing_table.usd",    # table model file
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),    # set to kinematic object
         ),
     )
@@ -48,7 +48,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
         init_state=AssetBaseCfg.InitialStateCfg(pos=[-3.5, 0.55, -0.2],  
                                                 rot=[1.0, 0.0, 0.0, 0.0]), 
         spawn=UsdFileCfg(
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),   
         ),
     )
@@ -57,7 +57,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
         init_state=AssetBaseCfg.InitialStateCfg(pos=[3.5, 0.55, -0.2],  
                                                 rot=[1.0, 0.0, 0.0, 0.0]), 
         spawn=UsdFileCfg(
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),   
         ),
     )
@@ -66,7 +66,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
         init_state=AssetBaseCfg.InitialStateCfg(pos=[3.5, -5, -0.2],  
                                                 rot=[1.0, 0.0, 0.0, 0.0]), 
         spawn=UsdFileCfg(
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),   
         ),
     )
@@ -75,7 +75,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
         init_state=AssetBaseCfg.InitialStateCfg(pos=[-3.5, -5, -0.2],  
                                                 rot=[1.0, 0.0, 0.0, 0.0]), 
         spawn=UsdFileCfg(
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),   
         ),
     )
@@ -84,7 +84,7 @@ class TableCylinderSceneCfg(InteractiveSceneCfg): # inherit from the interactive
         init_state=AssetBaseCfg.InitialStateCfg(pos=[0.0, -5, -0.2],  
                                                 rot=[1.0, 0.0, 0.0, 0.0]), 
         spawn=UsdFileCfg(
-            usd_path=f"{project_root}/assets/objects/PackingTable/PackingTable.usd",    # table model file
+            usd_path=f"{project_root}/assets/environments/PackingTable/PackingTable.usd",    # table model file
             rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),   
         ),
     )

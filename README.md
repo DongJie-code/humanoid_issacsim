@@ -1,404 +1,153 @@
-<div align="center">
-  <h1 align="center"> unitree_sim_isaaclab </h1>
-  <h3 align="center"> Unitree Robotics </h3>
-  <p align="center">
-    <a> English </a> | <a href="README_zh-CN.md">中文</a> 
-  </p>
-  <a href="https://discord.gg/ZwcVwxv5rq" target="_blank"><img src="https://img.shields.io/badge/-Discord-5865F2?style=flat&logo=Discord&logoColor=white" alt="Unitree LOGO"></a>
-</div>
+# Unitree G1 抓取搬运与场景演示
 
-## Important Notes First
-- Please use the [officially recommended](https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/index.html) hardware resources for deployment
-- The simulator may take some time to load resources during its first startup, and the waiting time depends on hardware performance and network environment
-- After the simulator starts running, it will send/receive the same DDS topics as the real robot (Please note to distinguish between the simulator and real robot if there is a real robot running on the same network). For specific DDS usage, please refer to[G1 Control](https://github.com/unitreerobotics/unitree_sdk2_python/tree/master/example/g1) and [Dex3 Dexterous Hand Control](https://github.com/unitreerobotics/unitree_sdk2/blob/main/example/g1/dex3/g1_dex3_example.cpp)
-- The weight files provided in this project are only for simulation environment testing
-- Currently, our project has only been tested on RTX 3080, RTX 3090, and RTX 4090 GPUs. For the RTX 50 series GPUs, please use Isaac Sim version 5.0.0
-- After the virtual scene starts up, please click PerspectiveCamera -> Cameras -> PerspectiveCamera to view the main view scene. The operation steps are shown below:
-<table align="center">
-    <tr>
-    <td align="center">
-        <img src="./img/mainview.png" width="300" alt="G1-gripper-cylinder"/>
-      <br/>
-      <code>Main View Finding Steps</code>
-    </td>
-    </tr>
-</table>
+本工程基于 Isaac Lab。主线是让 G1 走向物品、抓取、搬运和放置，同时在网页显示三维激光雷达点云、相机与机器人状态，并可把仿真画面和网页分别录成 MP4。仓库还保留原有的 DDS 遥操作任务，以及五个参考仓库的原生机器人与场景入口。
 
-## 1、 📖 Introduction
+请先在工程根目录运行命令，并使用已安装 Isaac Sim、Isaac Lab 的 Python 环境。本机示例：
 
-This project is built on **Isaac Lab** to simulate **Unitree robots** in various tasks, facilitating data collection, playback, generation, and model validation. It can be used in conjunction with the [xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate) repository for dataset collection. The project adopts the same DDS communication protocol as the real robot to enhance code generality and ease of use.
-
-Currently, the project employs Unitree G1/H1-2 robots equipped with different actuators, and provides simulation scenarios for multiple tasks. The task names and corresponding illustrations are summarized in the table below. Tasks that include `Wholebody` in their names enable mobile operations.
-
-<table align="center">
-  <tr>
-    <th>G1-29dof-gripper</th>
-    <th>G1-29dof-dex3</th>
-    <th>G1-29dof-inspire</th>
-    <th>H1-2-inspire</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="./img/pickplace_clinder_g129_dex1.png" width="300" alt="G1-gripper-cylinder"/>
-      <br/>
-      <code>Isaac-PickPlace-Cylinder-G129-Dex1-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/pickplace_clinder_g129_dex3.png" width="300" alt="G1-dex3-cylinder"/>
-      <br/>
-      <code>Isaac-PickPlace-Cylinder-G129-Dex3-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-PickPlace-Cylinder-G129-Inspire-Joint.png" width="300" alt="G1-dex3-cylinder"/>
-      <br/>
-      <code>Isaac-PickPlace-Cylinder-G129-Inspire-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-PickPlace-Cylinder-H12-27dof-Inspire-Joint.png" width="300" alt="G1-gripper-redblock"/>
-      <br/>
-      <code>Isaac-PickPlace-Cylinder-H12-27dof-Inspire-Joint</code>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="./img/pickplace_redblock_g129_dex1.png" width="300" alt="G1-gripper-redblock"/>
-      <br/>
-      <code>Isaac-PickPlace-RedBlock-G129-Dex1-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/pickplace_redblock_g129_dex3.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-PickPlace-RedBlock-G129-Dex3-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-PickPlace-RedBlock-G129-Inspire-Joint.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-PickPlace-RedBlock-G129-Inspire-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-PickPlace-RedBlock-H12-27dof-Inspire-Joint.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-PickPlace-RedBlock-H12-27dof-Inspire-Joint</code>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="./img/stack_rgyblock_g129_dex1.png" width="300" alt="G1-gripper-redblock"/>
-      <br/>
-      <code>Isaac-Stack-RgyBlock-G129-Dex1-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/stack_rgyblock_g129_dex3.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-Stack-RgyBlock-G129-Dex3-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-Stack-RgyBlock-G129-Inspire-Joint.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-Stack-RgyBlock-G129-Inspire-Joint</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-Stack-RgyBlock-H12-27dof-Inspire-Joint.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code> Isaac-Stack-RgyBlock-H12-27dof-Inspire-Joint</code>
-    </td>
-  </tr>
-    <tr>
-    <td align="center">
-      <img src="./img/Isaac-Move-Cylinder-G129-Dex1-Wholebody.png" width="300" alt="G1-gripper-redblock"/>
-      <br/>
-      <code>Isaac-Move-Cylinder-G129-Dex1-Wholebody</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-Move-Cylinder-G129-Dex3-Wholebody.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-Move-Cylinder-G129-Dex3-Wholebody</code>
-    </td>
-    <td align="center">
-      <img src="./img/Isaac-Move-Cylinder-G129-Inspire-Wholebody.png" width="300" alt="G1-dex3-redblock"/>
-      <br/>
-      <code>Isaac-Move-Cylinder-G129-Inspire-Wholebody</code>
-    </td>
-  </tr>
-</table>
-
-## 2、⚙️ Environment Setup and Running
-
-This project requires Isaac Sim 4.5.0/Isaac Sim 5.x.0 and Isaac Lab. You can refer to the [official installation guide](https://isaac-sim.github.io/IsaacLab/main/source/setup/installation/pip_installation.html)  or follow the steps below. The installation methods for Ubuntu 20.04 and Ubuntu 22.04 (and later versions) are different. Please choose the installation method based on your system version and GPU resources.
-
-### 2.1 Isaac Sim 4.5.0 Environment Installation
-
-The environment can be installed using one of the following two methods:
-- Use the `auto_setup_env.sh` script for automatic installation.
-
-```
-chmod +x auto_setup_env.sh
-bash auto_setup_env.sh 4.5 unitree_sim_env
-```
-- Follow the documentation below for installation.
-
-Please refer to the <a href="doc/isaacsim4.5_install.md">Isaac Sim 4.5.0 Environment Installation Steps</a> for the setup.
-
-### 2.2 Isaac Sim 5.0.0/5.1.0 Environment Installation
-
-The environment can be installed using one of the following two methods:
-- Use the `auto_setup_env.sh` script for automatic installation.
-
-```
-chmod +x auto_setup_env.sh
-bash auto_setup_env.sh 5.0 unitree_sim_env 
-or 
-bash auto_setup_env.sh 5.1 unitree_sim_env
-```
-- Follow the documentation below for installation.
-
-Please refer to the <a href="doc/isaacsim5.0_install.md">Isaac Sim 5.0.0 Environment Installation Steps</a>， <a href="doc/isaacsim5.1_install.md">Isaac Sim 5.1.0 Environment Installation Steps</a> for the setup.
-
-**Recommended:** Use the `auto_setup_env.sh` script to automatically install the environment and download the required assets.
-
-### 2.3 Build the Docker Environment (Using Ubuntu 22.04 / IsaacSim 5.1)
-
-#### 2.3.1 Build the Docker environment
-```shell
-sudo docker pull nvidia/cuda:12.2.0-runtime-ubuntu22.04
-cd unitree_sim_isaaclab
-sudo docker build \
-  --build-arg http_proxy=http://127.0.0.1:7890 \
-  --build-arg https_proxy=http://127.0.0.1:7890 \
-  -t unitree-sim:latest -f Dockerfile .
-
-# If you need to use a proxy, please fill in
-# --build-arg http_proxy=http://127.0.0.1:7890 --build-arg https_proxy=http://127.0.0.1:7890
+```bash
+cd /home/arts/unitree_sim_isaaclab
+source /home/arts/anaconda3/etc/profile.d/conda.sh
+conda activate unitree_sim_env
+export UNITREE_PYTHON="$CONDA_PREFIX/bin/python"
 ```
 
-#### 2.3.2 Enter the Docker environment
+## 当前优先级：先复现原场景与原机器人
 
-```shell
-xhost +local:docker
+按最新要求，先在各 GitHub 项目的原仿真器中加载原场景、原机器人、原布局和原材质，确认画面和步进，再设计机器人替换接口。已经生成的 G1 改编场景作为独立版本保留。
 
-sudo docker run --gpus all -it --rm   --network host   -e NVIDIA_VISIBLE_DEVICES=all   -e NVIDIA_DRIVER_CAPABILITIES=compute,utility,video,graphics,display   -e LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64:$LD_LIBRARY_PATH   -e DISPLAY=$DISPLAY   -e VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json   -v /etc/vulkan/icd.d:/etc/vulkan/icd.d:ro   -v /usr/share/vulkan/icd.d:/usr/share/vulkan/icd.d:ro   -v /tmp/.X11-unix:/tmp/.X11-unix:rw   -v /home/unitree/newDisk/unitree_sim_isaaclab_usds:/home/code/isaacsim_assets   unitree-sim /bin/bash
-
-# The option `-v /home/unitree/newDisk/unitree_sim_isaaclab_usds:/home/code/isaacsim_assets` maps the `unitree_sim_isaaclab_usds` directory on the host machine to `isaacsim_assets` inside the Docker container, making it convenient to share data between the host and the container. Please modify it according to your own setup.
+```bash
+python3 tools/native_scene_cli.py --list-designs
+python3 tools/native_scene_cli.py --design-info D004
+python sim_main.py --native-design-id D001  # 原 HMG + 原 G1，MuJoCo
+python sim_main.py --native-design-id D002  # 原 Lucky + 原 G1 Dex3，MuJoCo
+python sim_main.py --native-design-id D003  # 原 Galileo + 原 G1 WBC Pink
+python sim_main.py --native-design-id D004  # 完整原工厂 + 12 个 Biped S62
+python sim_main.py --native-design-id D005  # 原排气管任务 + Fourier GR1-T2
+python sim_main.py --native-design-id D005 --subscene nut  # 原螺母倾倒任务
 ```
 
-### 2.4 Run Program
+无桌面的 SSH 验收可加 `--headless --duration 4`，默认生成原生相机视频、截图和状态记录，输出在 `outputs/native_baselines/`。这是原场景基线检查，完整原 Demo 动作单独验收，不将本地编排动作或保存状态回放等同于重新执行原策略。详见 [docs/NATIVE_REPRODUCTION.md](docs/NATIVE_REPRODUCTION.md)。
 
-#### 2.4.1 Asset Download
+## 已生成的 G1 改编场景（D001–D005）
 
-Use the following command to download the required asset files
+`sim_main.py --design-id` 按新的场景集成要求加载原场景几何、材质和本工程已有的 G1，预览时固定根节点保持站立。此入口用于场景检查；原有抓取搬运演示通过 `--legacy-design-id` 或其直接脚本运行。`--task` 保留原来的任务和 DDS 路径。
 
-```
-sudo apt update
-
-sudo apt install git-lfs
-
-. fetch_assets.sh
-```
-
-#### 2.4.2 Teleoperation
-
-```
-python sim_main.py --device cpu  --enable_cameras  --task  Isaac-PickPlace-Cylinder-G129-Dex1-Joint    --enable_dex1_dds --robot_type g129
+```bash
+python sim_main.py --list-designs
+python sim_main.py --design-info D004
+python sim_main.py --design-id D001  # HMG 工业桌、货架、电钻
+python sim_main.py --design-id D002  # Lucky 源桌、目标桌、圆柱
+python sim_main.py --design-id D003  # Galileo 房间、箱子、分拣箱
+python sim_main.py --design-id D004  # 单加工 Cell、两台机床、原料/成品架
+python sim_main.py --design-id D005  # 排气管分拣台与螺母倾倒工作台
 ```
 
-- `--task`: Task name, corresponding to the task names in the table above
-- `--enable_dex1_dds/--enable_dex3_dds`: Represent enabling DDS for two-finger gripper/three-finger dexterous hand respectively  
-- `--robot_type`: Robot type, currently has 29-DOF unitree g1 (g129),27-DoF H1-2
-- `--no_render`: Run without launching the Sim window and enable the WebRTC video stream. If running in a Docker environment, please add this parameter. You can use the Isaac Sim WebRTC Streaming Client to view the video feed.
-.
+无窗口验收和截图命令见 [docs/SCENE_INTEGRATION.md](docs/SCENE_INTEGRATION.md)。资产来源、版本和许可见 [THIRD_PARTY_SCENES.md](THIRD_PARTY_SCENES.md)，实际测试见 [docs/SCENE_INTEGRATION_TESTS.md](docs/SCENE_INTEGRATION_TESTS.md)。旧录制脚本仍采用旧的 D001–D006 编号。
 
-**Note 1:** If you need to control robot movement, please refer to `send_commands_8bit.py` or `send_commands_keyboard.py` to publish control commands, or you can use them directly. Please note that only tasks marked with `Wholebody` are mobile tasks and can control the robot's movement.
+## 原生任务的传感器可视化
 
-**Note 2:** The Isaac Sim WebRTC Streaming Client is a tool provided by NVIDIA Isaac Sim for viewing the Sim window remotely. For installation and usage details, please refer to the 
-[official documentation](https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/manual_livestream_clients.html)
+五个原生任务支持三路相机、雷达点云和关节状态：运行 `python3 tools/native_sensor_demo.py --source hmg`，然后打开 **http://127.0.0.1:8765**。`--source` 可选 `hmg`、`arena`、`eval_pipe`、`eval_nut`、`factory`。支持保存三路视频与传感器数据并离线回放，详见 [docs/NATIVE_SENSOR_DEMOS.md](docs/NATIVE_SENSOR_DEMOS.md)。
 
-#### 2.4.3 Data Replay
+## 三相机与传感器网页
 
-```
-python sim_main.py --device cpu  --enable_cameras  --task Isaac-Stack-RgyBlock-G129-Dex1-Joint     --enable_dex1_dds --robot_type g129 --replay  --file_path "/home/unitree/Code/xr_teleoperate/teleop/utils/data" 
-```
-- `--replay:` Specifies whether to perform data replay.
+运行 `python sim_main.py --design-id D002 --sensor-dashboard --device cpu`，然后打开 **http://127.0.0.1:8765**，查看前方、左腕、右腕 RGB、三维点云、雷达俯视图和机器人传感器曲线。旧搬运示例使用 `--legacy-design-id D006 --sensor-dashboard`。启动、远程访问和数据范围见 [docs/SENSOR_DASHBOARD.md](docs/SENSOR_DASHBOARD.md)。
 
-- `--file_path:` Directory where the dataset is stored (please update this to your own dataset path).
+## 最常用的启动方式
 
+| 想看什么 | 命令 | 结果 |
+| --- | --- | --- |
+| 原脚本的固定底座抓放 | `python scripted_pick_place_demo.py --device cpu --enable_cameras` | 保留原来的 G1 抓放演示 |
+| G1 步行抓取并搬运 | `python scripted_pick_place_demo.py --transport --device cpu --enable_cameras` | G1 在两张 PackingTable 间搬运；网页看板自动启动 |
+| 单次抓取的机床上料与双路录制 | `./record_transport.sh --design-id D006 --max-seconds 110` | 生成机器人画面和网页看板两份 MP4 |
+| 录制任意场景入口 | `python3 record_scenario.py --design-id D006 --duration 110` | 统一创建带视频与遥测的目录；也支持 `--fixed-base`、`--task` 和 `--source` |
+| 查看新集成场景列表 | `python sim_main.py --list-designs` | 列出新的 D001–D005 |
+| 启动原改编场景 D006 | `python sim_main.py --legacy-design-id D006 --device cpu --enable_cameras` | G1 抓取一次，把工件运到机床 |
+| 查看原生场景列表 | `python3 tools/upstream_demo_cli.py --list` | 列出 Lucky、Arena、HMG、EvalTasks、Factory |
+| 启动 Arena 原生抓放回放 | `python3 tools/upstream_demo_cli.py --source arena` | 原版 Galileo 场景与 G1 WBC Pink 播放官方轨迹 |
 
-**Note:** The dataset format used here is consistent with the one recorded via teleoperation in [xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate) .
+网页看板默认在 **http://127.0.0.1:8765**，提供三维点云、相机、关节与任务状态。`record_transport.sh` 还需要 `ffmpeg`、`google-chrome` 和 Python 包 `websocket-client`。输出在 `outputs/recordings/<时间戳>/`，主要文件为 `robot.mp4`、`dashboard.mp4`、`telemetry.jsonl`。可用 `--headless` 隐藏 Isaac Sim 窗口；提前结束录制时按 Ctrl+C，等待视频写入完成。
 
-**Note:** For task-discrete rewards, you can use the `get_step_reward_value` function to retrieve them.
+`record_scenario.py` 把同样的目录格式用于原固定底座 demo、D001–D006、任意 `sim_main.py --task` 任务及六个上游原生入口。例如：
 
-
-#### 2.4.4 Data Generation
-During data replay, by modifying lighting conditions and camera parameters and re-capturing image data, more diverse visual features can be generated for data augmentation, thereby improving the model’s generalization ability.
-```
-python sim_main.py --device cpu  --enable_cameras  --task Isaac-Stack-RgyBlock-G129-Dex1-Joint     --enable_dex1_dds --robot_type g129 --replay  --file_path "/home/unitree/Code/xr_teleoperate/teleop/utils/data" --generate_data --generate_data_dir "./data2"
-```
-
-- `--generate_data:` Enables generation of new data.
-
-- `--generate_data_dir:` Directory to store the newly generated data.
-
-- `--rerun_log:` Enables logging during data generation.
-
-- `--modify_light:` Enables modification of lighting conditions (you need to adjust the update_light function in main accordingly).
-
-- `--modify_camera:` Enables modification of camera parameters (you need to adjust the batch_augment_cameras_by_name function in main accordingly).
-
-**Note:**
-If you wish to modify lighting or camera parameters, please tune and test the parameters carefully before performing large-scale data generation.
-
-
-**Note:** If you are using the simulation together with `xr_teleoperate` for data collection, you need to modify the IP address of the `image_server` in `xr_teleoperate` to match the IP address where the simulation is running.
-
-
-## 3、Task Scene Construction
-
-### 3.1 Code Structure
-
-```
-unitree_sim_isaaclab/
-│
-├── action_provider                   [Action providers, provides interfaces for reading file actions, receiving DDS actions, policy-generated actions, etc. Currently mainly uses DDS-based action acquisition]
-│
-├── dds                               [DDS communication module, implements DDS communication for g1, gripper, and three-finger dexterous hand]
-│
-├── image_server                      [Image publishing service, uses ZMQ for image publishing]
-│
-├── layeredcontrol                    [Low-level control module, gets actions and sets them in virtual environment]
-│
-├── robots                            [Basic robot configurations]
-│
-├── tasks                             [Task-related files]
-│   ├── common_config
-│   │     ├── camera_configs.py       [Camera placement related configurations]
-│   │     ├── robot_configs.py        [Robot setup related configurations]
-│   │
-│   ├── common_event
-│   │      ├── event_manager.py       [Event registration management]  
-│   │
-│   ├── common_observations
-│   │      ├── camera_state.py        [Camera data acquisition]  
-│   │      ├── dex3_state.py          [Three-finger dexterous hand data acquisition]
-│   │      ├── g1_29dof_state.py      [Robot state data acquisition]
-│   │      ├── gripper_state.py       [Gripper data acquisition]
-│   │
-│   ├── common_scene                
-│   │      ├── base_scene_pickplace_cylindercfg.py         [Common scene for cylinder grasping task]  
-│   │      ├── base_scene_pickplace_redblock.py            [Common scene for red block grasping task] 
-│   │
-│   ├── common_termination                                 [Judgment of whether objects in different tasks exceed specified working range]
-│   │      ├── base_termination_pick_place_cylinder         
-│   │      ├── base_termination_pick_place_redblock 
-│   │
-│   ├── g1_tasks                                            [All g1-related tasks]
-│   │      ├── pick_place_cylinder_g1_29dof_dex1            [Cylinder grasping task]
-│   │      │     ├── mdp                                      
-│   │      │     │     ├── observations.py                  [Observation data]
-│   │      │     │     ├── terminations.py                  [Termination judgment conditions]
-│   │      │     ├── __init__.py                            [Task name registration]  
-│   │      │     ├── pickplace_cylinder_g1_29dof_dex1_joint_env_cfg.py           [Task-specific scene import and related class initialization]
-│   │      ├── ...
-│   │      ├── __init__.py                                  [Display all task names existing in g1]
-│   ├── utils                                               [Utility functions]
-├── tools                                                   [USD conversion and modification related tools]
-├── usd                                                     [USD model files]
-├── sim_main.py                                             [Main function] 
-├── reset_pose_test.py                                      [Test function for object position reset] 
+```bash
+python3 record_scenario.py --fixed-base --headless
+python3 record_scenario.py --design-id D003 --headless --duration 180
+python3 record_scenario.py --source arena --headless
+python3 record_scenario.py --source eval_pipe --headless --steps 500
+python3 record_scenario.py --source lucky --duration 40
 ```
 
-### 3.2 Task Scene Construction Steps
-If using existing robot configurations (G1-29dof-gripper, G1-29dof-dex3) to build new task scenes, just follow the steps below:
+每份目录都有 `robot.mp4`、`dashboard.mp4`、`telemetry.jsonl` 和 `recording.json`。Isaac Lab 场景读取实际机器人关节、位姿和可用相机，并用物理碰撞体生成理想几何点云；Lucky、HMG 的 MuJoCo 场景与 Factory 原生预览没有本工程的三维雷达，网页会明确显示无雷达数据。`--source arena` 录制原版轨迹回放；`--source hmg` 录制上游保存状态的回放；`--source factory` 录制其关键帧预览。这些模式不会被标记为本工程 G1 自主搬运成功。完整录制说明见 [docs/RECORDING.md](docs/RECORDING.md)。
 
-#### 3.2.1、Build Common Parts of Task Scene (i.e., scenes other than the robot)
-According to existing task configurations, add new task common scene configurations in the common_scene directory. You can refer to existing task common configuration files.
-#### 3.2.2 Termination or Object Reset Condition Judgment
-Add termination or object reset judgment conditions according to your scene needs in the common_termination directory
-#### 3.2.3 Add and Register Tasks
-Add new task directories in the g1_tasks directory and modify related files following existing tasks. Taking the pick_place_cylinder_g1_29dof_dex1 task as an example:
+D006 默认只抓取一次；在启动命令后追加 `--full-cycle --max-seconds 220`，才会执行上料后再取出工件的两次抓取流程。D004/D005 的改编场景可加 `--preview-only` 仅查看场景。改编场景的具体完成度、碰撞代理和验证情况见 [docs/HUMANOID_DEMOS.md](docs/HUMANOID_DEMOS.md)；搬运、雷达、录制细节见 [TRANSPORT_DEMO.md](TRANSPORT_DEMO.md)。
 
-- observations.py: Add corresponding observation functions, just import the corresponding files as needed
- ```
+五个参考仓库使用**各自的机器人和场景**，与 D002–D006 的 G1 改编场景是两套入口。`--source` 可选 `lucky`、`arena`、`hmg`、`eval_pipe`、`eval_nut`、`factory`，例如：
 
-# Copyright (c) 2025, Unitree Robotics Co., Ltd. All Rights Reserved.
-# License: Apache License, Version 2.0  
-from tasks.common_observations.g1_29dof_state import get_robot_boy_joint_states
-from tasks.common_observations.gripper_state import get_robot_gipper_joint_states
-from tasks.common_observations.camera_state import get_camera_image
-
-# ensure functions can be accessed by external modules
-__all__ = [
-    "get_robot_boy_joint_states",
-    "get_robot_gipper_joint_states", 
-    "get_camera_image"
-]
-
- ```
-- terminations.py: Add corresponding condition judgment functions, import corresponding files from common_termination
- ```
- from tasks.common_termination.base_termination_pick_place_cylinder import reset_object_estimate
-__all__ = [
-"reset_object_estimate"
-]
- ```
-
-- pick_place_cylinder_g1_29dof_dex1/```__init__.py ```
-
-Add ```__init__.py``` in the new task directory and add task name, as shown in the ```__init__.py``` under pick_place_cylinder_g1_29dof_dex1:
-
-```
-# Copyright (c) 2025, Unitree Robotics Co., Ltd. All Rights Reserved.
-# License: Apache License, Version 2.0  
-
-import gymnasium as gym
-
-from . import pickplace_cylinder_g1_29dof_dex1_joint_env_cfg
-
-
-gym.register(
-    id="Isaac-PickPlace-Cylinder-G129-Dex1-Joint",
-    entry_point="isaaclab.envs:ManagerBasedRLEnv",
-    kwargs={
-        "env_cfg_entry_point": pickplace_cylinder_g1_29dof_dex1_joint_env_cfg.PickPlaceG129DEX1BaseFixEnvCfg,
-    },
-    disable_env_checker=True,
-)
-
-
-```
-- Write the environment configuration file corresponding to the task, such as pickplace_cylinder_g1_29dof_dex1_joint_env_cfg.py
-
-Import common scenes, set robot positions, and add camera configurations
-
-- Modify g1_tasks/```__init__.py```
-
-Add the new task configuration class to the ```__init__.py``` file in the g1_tasks directory as follows:
-
+```bash
+python3 tools/upstream_demo_cli.py --source hmg
+python3 tools/upstream_demo_cli.py --source eval_pipe
+python3 tools/upstream_demo_cli.py --source factory
 ```
 
-# Copyright (c) 2025, Unitree Robotics Co., Ltd. All Rights Reserved.
-# License: Apache License, Version 2.0  
-"""Unitree G1 robot task module
-contains various task implementations for the G1 robot, such as pick and place, motion control, etc.
-"""
+Lucky 使用原版 ONNX 行走策略；Arena/HMG 播放原始演示数据；EvalTasks 的双臂动作仅供展示，不代表已自主完成任务；Factory 播放原版关键帧。原生环境、依赖和每个入口的说明见 [docs/UPSTREAM_NATIVE_DEMOS.md](docs/UPSTREAM_NATIVE_DEMOS.md)。
 
-# use relative import
-from . import pick_place_cylinder_g1_29dof_dex3
-from . import pick_place_cylinder_g1_29dof_dex1
-from . import pick_place_redblock_g1_29dof_dex1
-from . import pick_place_redblock_g1_29dof_dex3
-# export all modules
-__all__ = ["pick_place_cylinder_g1_29dof_dex3", "pick_place_cylinder_g1_29dof_dex1", "pick_place_redblock_g1_29dof_dex1", "pick_place_redblock_g1_29dof_dex3"]
+## 目录与文件
 
+| 路径 | 作用 |
+| --- | --- |
+| `scripted_pick_place_demo.py` | 固定底座抓放和步行搬运的直接入口；`--transport` 切换搬运模式，`--design-id` 选择 D002–D006 |
+| `sim_main.py` | 统一任务入口；保留原 `--task`/DDS 路径；`--design-id` 启动新场景，`--legacy-design-id` 启动原演示 |
+| `configs/scene_registry.yaml`、`scenes/` | D001–D005 新场景元数据、轻量 CLI 与独立 Isaac Lab 预览加载器 |
+| `usd/imported_scenes/` | 仅新场景必要 USD、网格、贴图、来源清单和许可证 |
+| `record_transport.sh` | 启动搬运、网页看板及两路视频录制 |
+| `record_scenario.py` | 为本工程任务与上游原生入口统一创建录制目录、选择解释器并转发参数 |
+| `scenarios/demo_registry.yaml` | D001–D006 的任务 ID、名称、资源和入口映射 |
+| `scenarios/registry.py`、`scenarios/launcher.py` | 校验 Design ID，并在 Isaac Sim 启动前选择任务入口 |
+| `scenarios/transport/` | 搬运场景布置、桌子与工业道具、抓取搬运动作和上料阶段状态机 |
+| `controllers/` | G1 步态策略、上肢及全身控制接口 |
+| `sensors/lidar.py` | 三维激光雷达扫描与点云数据 |
+| `visualization/` | 网页服务、点云页面，以及仿真和网页的双路视频录制 |
+| `integrations/upstream/` | 五个参考仓库的原生场景、机器人、策略与回放适配 |
+| `tools/upstream_demo_cli.py`、`tools/transport_dashboard.py` | 保留旧命令用的轻量入口；核心实现在上述模块中 |
+| `tools/fetch_reference_assets.py`、`tools/build_reference_usd.py` | 下载 D002–D006 改编场景所需的参考资产，并转换 OBJ/STL |
+| `tools/fetch_upstream_repos.py`、`tools/fetch_upstream_nucleus.py` | 下载原生演示代码、数据和公开 USD/材质 |
+| `tasks/` | Isaac Lab 的 G1/H1-2 环境、场景、观测、事件和奖励；`tasks/g1_tasks/` 含新增的改编任务 |
+| `action_provider/`、`dds/`、`layeredcontrol/`、`robots/` | 原项目的动作输入、DDS 通信、分层控制和机器人辅助代码 |
+| `teleimager/` | 原项目图像服务子模块，供旧版 `sim_main.py --task` 路径使用 |
+| `assets/robots/` | G1、H1-2 等机器人 USD 与附属模型 |
+| `assets/environments/` | PackingTable、仓库、抽屉等环境与家具 USD |
+| `assets/scenario_props/` | 从外部网格转换的机床、料箱、工件等场景道具 USD |
+| `assets/policies/` | G1 行走策略 ONNX；与机器人几何资产分开 |
+| `assets/external/` | 下载的上游原始文件、贴图、声明和来源清单 |
+| `scripts/demo/` | D002–D006 的便捷启动脚本 |
+| `tests/` | 注册表、资源路径、控制接口、雷达和录制的检查 |
+| `docs/`、`doc/`、`img/` | 演示说明、原版安装指南及原任务图片 |
+| `outputs/` | 录制视频、传感器数据、示例截图；运行时自动生成，已被 Git 忽略 |
+
+根目录的 `send_commands_8bit.py`、`send_commands_keyboard.py` 服务于原有 DDS 手动控制；`reset_pose_test.py` 是原任务的姿态测试；`auto_setup_env.sh`、`Dockerfile` 和 `fetch_assets.sh` 用于环境或基础资产安装。资产来源与许可见 [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md)。
+
+## 资源准备与检查
+
+当前机器的 `assets/` 已含运行所需资源。新环境先按 [doc/](doc/) 中相应 Isaac Sim 版本指南安装 Isaac Lab；基础 Unitree 资产缺失时，在**全新、尚无 `assets/` 的检出目录**运行 `bash fetch_assets.sh`。该脚本会按上表归类基础资产；已有旧版资产目录时可运行 `python3 tools/organize_assets.py`。具体布局和旧路径兼容规则见 [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)。D002–D006 的参考资产单独准备：
+
+```bash
+python tools/fetch_reference_assets.py
+python tools/build_reference_usd.py
 ```
-### 📋 TODO List
 
-- ⬜ Continue adding new task scenes
-- ⬜ Continue code optimization 
+五个原生仓库与演示数据默认存放在仓库外的 `~/unitree_demo_upstreams/`，本机已下载。换机时可运行 `python3 tools/fetch_upstream_repos.py`，并用当前 Isaac Lab Python 执行 `python tools/fetch_upstream_nucleus.py`。MuJoCo 相关依赖与 HMG 策略安装见 [原生演示说明](docs/UPSTREAM_NATIVE_DEMOS.md)。`UNITREE_UPSTREAM_ROOT`、`UNITREE_PYTHON`、`MUJOCO_PYTHON` 可覆盖默认路径。
 
-## 🙏 Acknowledgement
+不启动 Isaac Sim，也能回放已保存的雷达/状态数据：
 
-This code builds upon following open-source code-bases. Please visit the URLs to see the respective LICENSES:
+```bash
+python -m visualization.dashboard --replay outputs/transport/lidar_tables.jsonl
+```
 
-1. https://github.com/isaac-sim/IsaacLab
-2. https://github.com/isaac-sim/IsaacSim
-3. https://github.com/zeromq/pyzmq
-4. https://github.com/unitreerobotics/unitree_sdk2_python
+检查注册和接口：
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py' -v
+python3 tools/fetch_upstream_repos.py --check
+```
+
+原生 Arena/HMG 回放只运行已下载的演示轨迹；D002–D006 的搬运使用本工程的 G1 控制与约束辅助抓取。两者的行为和完成度以各自说明页为准。

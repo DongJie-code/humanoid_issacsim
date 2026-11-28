@@ -35,3 +35,9 @@ __all__ = [
         "move_cylinder_g1_29dof_dex3_wholebody",
         "move_cylinder_g1_29dof_inspire_wholebody"
 ]
+# Registered Design ID tasks. Existing task IDs and imports remain intact.
+from . import table_pick_place_g1
+from . import loco_pick_place_g1
+from . import industrial_drill_g1
+from . import industrial_part_sorting_g1
+from . import machine_loading_g1

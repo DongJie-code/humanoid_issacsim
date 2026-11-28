@@ -1,0 +1,27 @@
+{
+  "design_id": "D004",
+  "source": "https://github.com/Hazzzard-LYX/humanoid-loading-factory-sim",
+  "source_commit": "2b79c7e6cc93d7bddd396a9167bece7b2f4a5c99",
+  "files": [
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/factory/scenes/humanoid_loading_factory.usd",
+      "imported_file": "usd/imported_scenes/d004_factory_loading/single_cell.usd",
+      "sha256": "da8c1082d0140e190cfe39e25c46b5b85f881cf6c6437058ea1eaad7016ff5db",
+      "modified": true
+    },
+    {
+      "source_path": "tools/import_scene_assets.py#ground_lights (authored)",
+      "imported_file": "usd/imported_scenes/d004_factory_loading/textures/studio_environment.png",
+      "sha256": "d87b4da50bd2981091b0f684836ed522dc1b984204e2602a39f846c81c93d1f0",
+      "modified": true
+    },
+    {
+      "source_path": "/home/arts/unitree_demo_upstreams/factory (layout reconstructed from source assets/configuration)",
+      "imported_file": "usd/imported_scenes/d004_factory_loading/scene.usda",
+      "sha256": "ce51050693342d90e2985efc52b724f50b028838e796881f85f2dbf5b20a6c2b",
+      "modified": true
+    }
+  ],
+  "scope": "scene assets only",
+  "layout": "One original L-shaped Cell: 2 machines, raw and finished racks, 4 bins and original tubes; no upstream robot or AGV."
+}

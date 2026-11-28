@@ -1,0 +1,124 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    def Xform "FactoryCell" (
+        prepend references = @single_cell.usd@
+    )
+    {
+        double3 xformOp:translate:placement = (7, 11, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+    }
+
+    def "Looks"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Scene/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.29, 0.32, 0.35)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "SafetyYellow"
+        {
+            token outputs:surface.connect = </Scene/Looks/SafetyYellow/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.72, 0.03)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "AisleGreen"
+        {
+            token outputs:surface.connect = </Scene/Looks/AisleGreen/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.4, 0.28)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/Floor>
+        double size = 1
+        float3 xformOp:scale:placement = (10, 10, 0.05)
+        double3 xformOp:translate:placement = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 800
+            asset inputs:texture:file = @textures/studio_environment.png@
+            token inputs:texture:format = "latlong"
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:intensity = 1000
+            float3 xformOp:rotateXYZ = (-35, 25, 30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Cube "Aisle" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/AisleGreen>
+        double size = 1
+        float3 xformOp:scale:placement = (1.2, 7, 0.005)
+        double3 xformOp:translate:placement = (2.5, 0, 0.003)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Cube "WarningLineSouth" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/SafetyYellow>
+        double size = 1
+        float3 xformOp:scale:placement = (4.4, 0.04, 0.006)
+        double3 xformOp:translate:placement = (0, -3.2, 0.005)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Cube "WarningLineNorth" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/SafetyYellow>
+        double size = 1
+        float3 xformOp:scale:placement = (4.4, 0.04, 0.006)
+        double3 xformOp:translate:placement = (0, 2.4, 0.005)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+}
+

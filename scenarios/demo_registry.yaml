@@ -1,0 +1,126 @@
+{
+  "D001": {
+    "name": "move_cylinder",
+    "description": "Unitree G1 原生 Cylinder Wholebody 场景（原始 DDS 控制入口）",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-Move-Cylinder-G129-Dex1-Wholebody",
+    "scene": "existing_warehouse",
+    "entrypoint": "sim_main:main",
+    "source_reference": "unitreerobotics/unitree_sim_isaaclab",
+    "control_mode": "dds_wholebody",
+    "wholebody": true,
+    "camera": true,
+    "status": "stable",
+    "required_assets": [
+      "assets/robots/g1-29dof_wholebody_dex1/g1_29dof_with_dex1_rev_1_0.usd"
+    ]
+  },
+  "D002": {
+    "name": "table_pick_place",
+    "description": "G1 行走至工作台，夹持圆柱并运往另一张工作台",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-G1-TablePickPlace-G129-Dex1-Wholebody",
+    "scene": "two_packing_tables",
+    "entrypoint": "scripted_pick_place_demo:transport",
+    "source_reference": "https://github.com/luckyrobots/g1-manipulation-challenge",
+    "control_mode": "scripted_ik_onnx_gait",
+    "wholebody": true,
+    "camera": true,
+    "status": "experimental",
+    "required_assets": [
+      "assets/environments/PackingTable_2/PackingTable.usd",
+      "assets/policies/policy.onnx",
+      "assets/external/luckyrobots/scene.xml"
+    ]
+  },
+  "D003": {
+    "name": "loco_pick_place",
+    "description": "G1 全身行走、下蹲、抓取与放置",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-G1-LocoPickPlace-G129-Dex1-Wholebody",
+    "scene": "two_packing_tables",
+    "entrypoint": "scripted_pick_place_demo:transport",
+    "source_reference": "https://github.com/isaac-sim/IsaacLab-Arena",
+    "control_mode": "scripted_ik_onnx_gait",
+    "wholebody": true,
+    "camera": true,
+    "status": "experimental",
+    "required_assets": [
+      "assets/environments/PackingTable_2/PackingTable.usd",
+      "assets/policies/policy.onnx",
+      "assets/external/arena/brown_box/brown_box.usd",
+      "assets/external/nucleus/Mimic/exhaust_pipe_task/exhaust_pipe_assets/blue_sorting_bin.usd"
+    ]
+  },
+  "D004": {
+    "name": "drill_pick_place",
+    "description": "G1 抓取上游电钻网格并步行运送到目标工作台",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-G1-DrillPickPlace-G129-Dex1-Wholebody",
+    "scene": "humanoidmimicgen_drill_tables",
+    "entrypoint": "scripted_pick_place_demo:transport",
+    "source_reference": "https://github.com/NVlabs/humanoidmimicgen",
+    "control_mode": "scripted_ik_onnx_gait",
+    "wholebody": true,
+    "camera": true,
+    "status": "experimental",
+    "required_assets": [
+      "assets/environments/PackingTable_2/PackingTable.usd",
+      "assets/policies/policy.onnx",
+      "assets/scenario_props/powerdrill.usda",
+      "assets/scenario_props/powerdrill_holder.usda"
+    ]
+  },
+  "D005": {
+    "name": "industrial_part_sorting",
+    "description": "G1 抓取上游排气管网格并步行运到分拣箱",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-G1-IndustrialPartSorting-G129-Dex1-Wholebody",
+    "scene": "isaaclab_exhaust_sorting",
+    "entrypoint": "scripted_pick_place_demo:transport",
+    "source_reference": "https://github.com/isaac-sim/IsaacLabEvalTasks",
+    "control_mode": "scripted_ik_onnx_gait",
+    "wholebody": true,
+    "camera": true,
+    "status": "experimental",
+    "required_assets": [
+      "assets/environments/PackingTable_2/PackingTable.usd",
+      "assets/policies/policy.onnx",
+      "assets/external/nucleus/Mimic/exhaust_pipe_task/exhaust_pipe_assets/blue_exhaust_pipe.usd",
+      "assets/external/nucleus/Mimic/exhaust_pipe_task/exhaust_pipe_assets/blue_sorting_bin.usd",
+      "assets/external/nucleus/Mimic/exhaust_pipe_task/exhaust_pipe_assets/table.usd"
+    ]
+  },
+  "D006": {
+    "name": "machine_loading",
+    "description": "G1 一次抓取铝管并步行送入机床；--full-cycle 可展示完整上下料",
+    "backend": "isaaclab",
+    "robot": "g129",
+    "end_effector": "dex1",
+    "task_id": "Isaac-G1-MachineLoading-G129-Dex1-Wholebody",
+    "scene": "single_lathe_cell",
+    "entrypoint": "scripted_pick_place_demo:machine_loading",
+    "source_reference": "https://github.com/Hazzzard-LYX/humanoid-loading-factory-sim",
+    "control_mode": "scripted_ik_onnx_gait",
+    "wholebody": true,
+    "camera": true,
+    "status": "experimental",
+    "required_assets": [
+      "assets/environments/PackingTable_2/PackingTable.usd",
+      "assets/policies/policy.onnx",
+      "assets/scenario_props/lathe.usda",
+      "assets/scenario_props/factory_bin.usda",
+      "assets/scenario_props/aluminum_tube_workpiece.usda"
+    ]
+  }
+}

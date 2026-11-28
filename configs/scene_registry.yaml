@@ -1,0 +1,292 @@
+{
+  "D001": {
+    "name": "HumanoidMimicGen Industrial Scene",
+    "source": "https://github.com/NVlabs/humanoidmimicgen",
+    "source_commit": "d82844dcec242c82d6b82628ccc45933c3ad5cbd",
+    "robot": "g129",
+    "scene": "usd/imported_scenes/d001_humanoidmimicgen/scene.usda",
+    "imported_assets": [
+      "usd/imported_scenes/d001_humanoidmimicgen/drill.usd",
+      "usd/imported_scenes/d001_humanoidmimicgen/drill_holder.usd",
+      "usd/imported_scenes/d001_humanoidmimicgen/industrial_table.usd",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/drill_battery_68a87d987e.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/drill_body_46e11009cb.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_0_2a1f59593b.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_1_7f34b23866.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_2_6a641a4879.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/ergo_table_3_8be5ac7b10.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/powerdrill_holder_5ece0462b7.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/shelf_a12_0_a10674a71b.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/meshes/shelf_a12_1_af8f87a18e.obj",
+      "usd/imported_scenes/d001_humanoidmimicgen/scene.usda",
+      "usd/imported_scenes/d001_humanoidmimicgen/shelf.usd",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/Rubber_Smooth_BaseColor_3c322a9923.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/Shelf_A12_Poles_324c3e90eb.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/Shelf_A12_Shelves_10e5cdfabb.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/powerdrill_holder_1df1f7db24.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/studio_environment.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/t_opaque_powerdrillsbattery_b01_albedo_f940c71831.png",
+      "usd/imported_scenes/d001_humanoidmimicgen/textures/t_opaque_powerdrillsbody_b01_albedo_9f1bcf4b8b.png"
+    ],
+    "status": "loadable",
+    "robot_pose": {
+      "position": [
+        0,
+        0,
+        0.793
+      ],
+      "rotation": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "camera": {
+      "eye": [
+        -3.4,
+        -3.8,
+        2.5
+      ],
+      "target": [
+        0.8,
+        0.75,
+        0.9
+      ]
+    },
+    "layout": "HMG LMDrillPnP90 table layout, converted textured industrial tables/shelf/drill/holder; authored box and obstacle."
+  },
+  "D002": {
+    "name": "G1 Table Pick-and-Place Scene",
+    "source": "https://github.com/luckyrobots/g1-manipulation-challenge",
+    "source_commit": "0e9d1f9b61772905c9f7997b527f221dc7800fc9",
+    "robot": "g129",
+    "scene": "usd/imported_scenes/d002_g1_pickplace/scene.usda",
+    "imported_assets": [
+      "usd/imported_scenes/d002_g1_pickplace/scene.usda",
+      "usd/imported_scenes/d002_g1_pickplace/textures/studio_environment.png"
+    ],
+    "status": "loadable",
+    "robot_pose": {
+      "position": [
+        -0.6,
+        0,
+        0.793
+      ],
+      "rotation": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "camera": {
+      "eye": [
+        2.1,
+        -2.8,
+        1.95
+      ],
+      "target": [
+        -0.15,
+        -0.3,
+        0.7
+      ]
+    },
+    "layout": "XML tables preserved; cylinder rests on the source table; existing Unitree G1 replaces upstream robot."
+  },
+  "D003": {
+    "name": "G1 Galileo Loco-Manipulation Scene",
+    "source": "https://github.com/isaac-sim/IsaacLab-Arena",
+    "source_commit": "f479817431f6a02a6e40e4ea76d89203b59146d4",
+    "robot": "g129",
+    "scene": "usd/imported_scenes/d003_galileo_loco/scene.usda",
+    "imported_assets": [
+      "usd/imported_scenes/d003_galileo_loco/brown_box.usd",
+      "usd/imported_scenes/d003_galileo_loco/galileo.usd",
+      "usd/imported_scenes/d003_galileo_loco/scene.usda",
+      "usd/imported_scenes/d003_galileo_loco/sorting_bin.usd",
+      "usd/imported_scenes/d003_galileo_loco/textures/035_power_drill_COLOR_1ce0fbd4d2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/FOF_Map_Labels_D_7ed4642ab3.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/FOF_Map_Magenta_Box_D_191e3e8f6b.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/FOF_Mesh_Labels_D_7ed4642ab3.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Chrome_Scratched_A1_Albedo_4dc492b506.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Chrome_Scratched_A1_Normal_43ec3bc42e.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_FlatBox_A01_Tile_Albedo_66cc8e105a.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_FlatBox_A01_Tile_Normal_fd140f6ab2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_FlatBox_A01_Tile_ORM_1d0db3414e.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Forklift_D_c306ff37d2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Forklift_N_22044c7b9c.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Forklift_ORM_86b4dce4f2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Metal_Fine_Painted_Steel_01_ORM_bb57622ac9.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Metal_Fine_Painted_Steel_01_albedo_a3714fc3f1.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Metal_Fine_Painted_Steel_01_normal_6cc0962cd5.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Tile_Albedo_66cc8e105a.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Tile_Normal_fd140f6ab2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Tile_ORM_1d0db3414e.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Trim_Albedo_4a5eca6721.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Trim_Normal_1144b33e32.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Trim_ORM_2ab015e91b.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_MultiDepthBox_A01_Trim_Opacity_65166e185a.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_PalletWooden_A_Albedo_04706baf56.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_PalletWooden_A_Normal_ff05208b2b.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_PalletWooden_A_ORM_d93ca2d2d8.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Plastic_Blue_A_Albedo_1af0ab5561.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Plastic_Blue_A_Normal_adcd107e7e.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Plastic_Blue_A_ORM_4c52d4a130.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Rubber_BlackSmooth_A1_Albedo_48b5c7ff9a.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Rubber_BlackSmooth_A1_Normal_9a641b975c.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_Rubber_BlackSmooth_A1_ORM_b080205d54.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_WoodenCrates_B1_Albedo.1001_5b62e66fd2.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/T_WoodenCrates_B1_Normal.1001_2be13bd6dc.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/fof_map_shelf_cart_a_base_d_44ff451616.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/fof_map_shelf_cart_a_base_n_0c9e52dba6.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/studio_environment.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/t_corrugatedboxes_b01_tile01_albedo_5db82f3c8f.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/t_corrugatedboxes_b01_tile01_normal_be1966633f.png",
+      "usd/imported_scenes/d003_galileo_loco/textures/t_corrugatedboxes_b01_tile01_orm_2ad7183e78.png"
+    ],
+    "status": "loadable",
+    "robot_pose": {
+      "position": [
+        0,
+        0.18,
+        0.793
+      ],
+      "rotation": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "camera": {
+      "eye": [
+        -3.2,
+        -3.5,
+        2.3
+      ],
+      "target": [
+        0.1,
+        -0.6,
+        0.8
+      ]
+    },
+    "layout": "Galileo room, shelf, table, shelf-supported box and table-supported blue bin; original relative poses preserved with a common ground-height offset."
+  },
+  "D004": {
+    "name": "G1 Factory Machine Loading Scene",
+    "source": "https://github.com/Hazzzard-LYX/humanoid-loading-factory-sim",
+    "source_commit": "2b79c7e6cc93d7bddd396a9167bece7b2f4a5c99",
+    "robot": "g129",
+    "scene": "usd/imported_scenes/d004_factory_loading/scene.usda",
+    "imported_assets": [
+      "usd/imported_scenes/d004_factory_loading/scene.usda",
+      "usd/imported_scenes/d004_factory_loading/single_cell.usd",
+      "usd/imported_scenes/d004_factory_loading/textures/studio_environment.png"
+    ],
+    "status": "loadable",
+    "robot_pose": {
+      "position": [
+        1.18,
+        0.05,
+        0.793
+      ],
+      "rotation": [
+        0.38268343,
+        0,
+        0,
+        -0.92387953
+      ]
+    },
+    "camera": {
+      "eye": [
+        5.2,
+        5.2,
+        3.6
+      ],
+      "target": [
+        0.1,
+        -0.4,
+        0.95
+      ]
+    },
+    "layout": "One original L-shaped Cell: 2 machines, raw and finished racks, 4 bins and original tubes; no upstream robot or AGV."
+  },
+  "D005": {
+    "name": "G1 Industrial Part Sorting Scene",
+    "source": "https://github.com/isaac-sim/IsaacLabEvalTasks",
+    "source_commit": "460f2878bdcb4db2d21913db789174fb316b73e2",
+    "robot": "g129",
+    "scene": "usd/imported_scenes/d005_industrial_sorting/scene.usda",
+    "imported_assets": [
+      "usd/imported_scenes/d005_industrial_sorting/beaker.usd",
+      "usd/imported_scenes/d005_industrial_sorting/blacksortingbin.usd",
+      "usd/imported_scenes/d005_industrial_sorting/bluesortingbin.usd",
+      "usd/imported_scenes/d005_industrial_sorting/bowl.usd",
+      "usd/imported_scenes/d005_industrial_sorting/exhaustpipe.usd",
+      "usd/imported_scenes/d005_industrial_sorting/exhausttable.usd",
+      "usd/imported_scenes/d005_industrial_sorting/nut.usd",
+      "usd/imported_scenes/d005_industrial_sorting/nutbin.usd",
+      "usd/imported_scenes/d005_industrial_sorting/nutworkbench.usd",
+      "usd/imported_scenes/d005_industrial_sorting/scale.usd",
+      "usd/imported_scenes/d005_industrial_sorting/scene.usda",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Chrome_Scratched_A1_Albedo_4dc492b506.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Chrome_Scratched_A1_Normal_43ec3bc42e.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_ORM_bb57622ac9.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_albedo_a3714fc3f1.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Metal_Fine_Painted_Steel_01_normal_6cc0962cd5.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_Albedo_b6bccbf9f0.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_Normal_50c9be331e.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Black_A_ORM_c840f18380.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_Albedo_1af0ab5561.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_Normal_adcd107e7e.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Blue_A_ORM_4c52d4a130.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_Albedo_fb0b238d43.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_Normal_8e1b700733.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Plastic_Glossy_White_A_ORM_9a4389739d.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_Albedo_48b5c7ff9a.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_Normal_9a641b975c.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_BlackSmooth_A1_ORM_b080205d54.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_Albedo_747fdfb018.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_Normal_8e3e8e904c.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Rubber_Black_Glossy_A_ORM_380c45c7a9.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_Albedo_a289c0493b.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_Normal_277d13bf7c.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_MidGray_Matte_A_ORM_954a59d017.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_Albedo_6bc07d04d6.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_Normal_7dc20bafd2.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_Steel_StainlessScratched_A1_ORM_edb2e94642.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_Albedo_bbaa687941.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_Normal_488f695a86.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/T_gtc_sorting_exhaust_pipe_a_ORM_bb0a920f53.png",
+      "usd/imported_scenes/d005_industrial_sorting/textures/studio_environment.png"
+    ],
+    "status": "loadable",
+    "robot_pose": {
+      "position": [
+        0,
+        -0.2,
+        0.793
+      ],
+      "rotation": [
+        0.70710678,
+        0,
+        0,
+        0.70710678
+      ]
+    },
+    "camera": {
+      "eye": [
+        2.4,
+        -3.7,
+        2.6
+      ],
+      "target": [
+        -1.1,
+        0.55,
+        0.8
+      ]
+    },
+    "layout": "Original exhaust-sorting workbench plus adjacent nut-pouring workbench; table heights adapted to G1, props grounded on support surfaces."
+  }
+}

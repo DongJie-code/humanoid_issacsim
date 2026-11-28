@@ -6,3 +6,4 @@ onnx
 pynput==1.8.1
 aiortc
 aiohttp
+websocket-client==1.9.2

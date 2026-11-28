@@ -1,0 +1,82 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    def Xform "Galileo" (
+        prepend references = @galileo.usd@
+    )
+    {
+        double3 xformOp:translate:placement = (4.42, 1.408, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+    }
+
+    def Xform "Object" (
+        prepend references = @brown_box.usd@
+    )
+    {
+        quatf xformOp:orient:placement = (0, 0, 1, 0)
+        double3 xformOp:translate:placement = (0.5785, 0.18, 0.8657)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:orient:placement"]
+    }
+
+    def Xform "SortingBin" (
+        prepend references = @sorting_bin.usd@
+    )
+    {
+        quatf xformOp:orient:placement = (0, 0, 0, 1)
+        float3 xformOp:scale:placement = (4, 2, 1)
+        double3 xformOp:translate:placement = (-0.245, -1.6272, 0.5309)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:orient:placement", "xformOp:scale:placement"]
+    }
+
+    def "Looks"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Scene/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.29, 0.32, 0.35)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/Floor>
+        double size = 1
+        float3 xformOp:scale:placement = (18, 18, 0.05)
+        double3 xformOp:translate:placement = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 800
+            asset inputs:texture:file = @textures/studio_environment.png@
+            token inputs:texture:format = "latlong"
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:intensity = 1000
+            float3 xformOp:rotateXYZ = (-35, 25, 30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
+

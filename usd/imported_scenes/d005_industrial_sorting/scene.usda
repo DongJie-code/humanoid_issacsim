@@ -1,0 +1,145 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    def Xform "ExhaustTable" (
+        prepend references = @exhausttable.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1, 1)
+        double3 xformOp:translate:placement = (0, 0.65, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "BlueSortingBin" (
+        prepend references = @bluesortingbin.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1.7, 1)
+        double3 xformOp:translate:placement = (0.24, 0.65, 0.76)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "BlackSortingBin" (
+        prepend references = @blacksortingbin.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1.7, 1)
+        double3 xformOp:translate:placement = (0.5, 0.65, 0.76)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "ExhaustPipe" (
+        prepend references = @exhaustpipe.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (0.5, 0.5, 1.5)
+        double3 xformOp:translate:placement = (-0.15, 0.55, 0.759)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "NutWorkbench" (
+        prepend references = @nutworkbench.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1, 1)
+        double3 xformOp:translate:placement = (-2.25, 0.65, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "Scale" (
+        prepend references = @scale.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1, 1)
+        double3 xformOp:translate:placement = (-1.98, 0.71, 0.759)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "Bowl" (
+        prepend references = @bowl.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (1, 1, 1.5)
+        double3 xformOp:translate:placement = (-2.25, 0.58, 0.759)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "Beaker" (
+        prepend references = @beaker.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (0.45, 0.45, 1.3)
+        double3 xformOp:translate:placement = (-2.48, 0.65, 0.759)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "NutBin" (
+        prepend references = @nutbin.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (0.75, 1, 1)
+        double3 xformOp:translate:placement = (-2.8, 0.65, 0.759)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def Xform "Nut" (
+        prepend references = @nut.usd@
+    )
+    {
+        float3 xformOp:scale:placement = (0.5, 0.5, 0.5)
+        double3 xformOp:translate:placement = (-2.48, 0.65, 0.774)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def "Looks"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Scene/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.29, 0.32, 0.35)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/Floor>
+        double size = 1
+        float3 xformOp:scale:placement = (10, 10, 0.05)
+        double3 xformOp:translate:placement = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 800
+            asset inputs:texture:file = @textures/studio_environment.png@
+            token inputs:texture:format = "latlong"
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:intensity = 1000
+            float3 xformOp:rotateXYZ = (-35, 25, 30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
+

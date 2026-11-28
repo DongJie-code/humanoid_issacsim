@@ -125,3 +125,10 @@ assets
 
 ${data}
 *.etli
+
+# Local Isaac Sim captures and separately cloned asset bundle
+outputs/
+unitree_sim_isaaclab_usds/
+
+# Scene-only USD layers authored by tools/import_scene_assets.py
+!usd/imported_scenes/**/*.usda

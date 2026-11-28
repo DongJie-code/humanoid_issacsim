@@ -1,0 +1,421 @@
+#usda 1.0
+(
+    defaultPrim = "Scene"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Scene"
+{
+    def "Looks"
+    {
+        def Material "groundplane"
+        {
+            token outputs:surface.connect = </Scene/Looks/groundplane/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_wood"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_wood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.55, 0.35, 0.2)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_blue"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.12, 0.3)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "red_plastic"
+        {
+            token outputs:surface.connect = </Scene/Looks/red_plastic/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.1, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_leg_1"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_leg_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.25, 0.15)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_leg_2"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_leg_2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.25, 0.15)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_leg_3"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_leg_3/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.25, 0.15)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_leg_4"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_leg_4/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.25, 0.15)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_white_leg_1"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_white_leg_1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.08, 0.09, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_white_leg_2"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_white_leg_2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.08, 0.09, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_white_leg_3"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_white_leg_3/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.08, 0.09, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "table_white_leg_4"
+        {
+            token outputs:surface.connect = </Scene/Looks/table_white_leg_4/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.08, 0.09, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "red_cap_top"
+        {
+            token outputs:surface.connect = </Scene/Looks/red_cap_top/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.1, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "red_cap_bot"
+        {
+            token outputs:surface.connect = </Scene/Looks/red_cap_bot/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.1, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Scene/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.29, 0.32, 0.35)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "SourceTable"
+    {
+        double3 xformOp:translate:placement = (0.351, 0, 0.713)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+
+        def Cube "table_top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Scene/Looks/table_wood>
+            double size = 1
+            float3 xformOp:scale:placement = (0.8, 0.5, 0.04)
+            double3 xformOp:translate:placement = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+        }
+
+        def Cylinder "table_leg_1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.69
+            rel material:binding = </Scene/Looks/table_leg_1>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (0.35, 0.2, -0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_leg_2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.69
+            rel material:binding = </Scene/Looks/table_leg_2>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (-0.35, 0.2, -0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_leg_3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.69
+            rel material:binding = </Scene/Looks/table_leg_3>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (0.35, -0.2, -0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_leg_4" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.69
+            rel material:binding = </Scene/Looks/table_leg_4>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (-0.35, -0.2, -0.365)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+    }
+
+    def Xform "TargetTable"
+    {
+        double3 xformOp:translate:placement = (-0.3, -0.8, 0.613)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+
+        def Cube "table_white_top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Scene/Looks/table_blue>
+            double size = 1
+            float3 xformOp:scale:placement = (0.7, 0.5, 0.04)
+            double3 xformOp:translate:placement = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+        }
+
+        def Cylinder "table_white_leg_1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.59
+            rel material:binding = </Scene/Looks/table_white_leg_1>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (0.3, 0.2, -0.315)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_white_leg_2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.59
+            rel material:binding = </Scene/Looks/table_white_leg_2>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (-0.3, 0.2, -0.315)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_white_leg_3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.59
+            rel material:binding = </Scene/Looks/table_white_leg_3>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (0.3, -0.2, -0.315)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cylinder "table_white_leg_4" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.59
+            rel material:binding = </Scene/Looks/table_white_leg_4>
+            double radius = 0.025
+            double3 xformOp:translate:placement = (-0.3, -0.2, -0.315)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+    }
+
+    def Xform "Object"
+    {
+        double3 xformOp:translate:placement = (0, 0.026, 0.77)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+
+        def Cylinder "red_cylinder" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.07
+            rel material:binding = </Scene/Looks/red_plastic>
+            double radius = 0.02
+            double3 xformOp:translate:placement = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement"]
+        }
+
+        def Cube "red_cap_top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Scene/Looks/red_cap_top>
+            double size = 1
+            float3 xformOp:scale:placement = (0.036, 0.036, 0.004)
+            double3 xformOp:translate:placement = (0, 0, 0.035)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+        }
+
+        def Cube "red_cap_bot" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </Scene/Looks/red_cap_bot>
+            double size = 1
+            float3 xformOp:scale:placement = (0.036, 0.036, 0.004)
+            double3 xformOp:translate:placement = (0, 0, -0.035)
+            uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+        }
+    }
+
+    def Cube "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </Scene/Looks/Floor>
+        double size = 1
+        float3 xformOp:scale:placement = (8, 8, 0.05)
+        double3 xformOp:translate:placement = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate:placement", "xformOp:scale:placement"]
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 800
+            asset inputs:texture:file = @textures/studio_environment.png@
+            token inputs:texture:format = "latlong"
+        }
+
+        def DistantLight "Key"
+        {
+            float inputs:intensity = 1000
+            float3 xformOp:rotateXYZ = (-35, 25, 30)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
+
